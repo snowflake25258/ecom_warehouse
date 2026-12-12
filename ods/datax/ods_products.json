@@ -1,0 +1,41 @@
+{
+  "job": {
+    "setting": { "speed": { "channel": 2 }, "errorLimit": { "record": 0, "percentage": 0.0 } },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "root",
+            "password": "${MYSQL_PASSWORD}",
+            "column": ["product_id", "product_name", "category", "sale_price", "update_time"],
+            "connection": [
+              {
+                "jdbcUrl": ["jdbc:mysql://master:3306/retail_exam_large?useSSL=false&characterEncoding=utf8"],
+                "table": ["products"]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://master:9000",
+            "fileType": "text",
+            "path": "/daas/ods/retail_exam/products/dt=2026-09-30",
+            "fileName": "products",
+            "fieldDelimiter": "\t",
+            "writeMode": "append",
+            "column": [
+              { "name": "product_id",   "type": "BIGINT" },
+              { "name": "product_name", "type": "STRING" },
+              { "name": "category",     "type": "STRING" },
+              { "name": "sale_price",   "type": "STRING" },
+              { "name": "update_time",  "type": "STRING" }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

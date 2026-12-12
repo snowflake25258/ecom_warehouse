@@ -1,0 +1,44 @@
+{
+  "job": {
+    "setting": {
+      "speed": { "channel": 2 },
+      "errorLimit": { "record": 0, "percentage": 0.0 }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "root",
+            "password": "${MYSQL_PASSWORD}",
+            "column": ["user_id", "user_name", "province", "register_time", "update_time"],
+            "connection": [
+              {
+                "jdbcUrl": ["jdbc:mysql://master:3306/retail_exam_large?useSSL=false&characterEncoding=utf8"],
+                "table": ["users"]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://master:9000",
+            "fileType": "text",
+            "path": "/daas/ods/retail_exam/users/dt=2026-09-30",
+            "fileName": "users",
+            "fieldDelimiter": "\t",
+            "writeMode": "append",
+            "column": [
+              { "name": "user_id",       "type": "BIGINT" },
+              { "name": "user_name",     "type": "STRING" },
+              { "name": "province",      "type": "STRING" },
+              { "name": "register_time", "type": "STRING" },
+              { "name": "update_time",   "type": "STRING" }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

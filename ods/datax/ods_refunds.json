@@ -1,0 +1,43 @@
+{
+  "job": {
+    "setting": { "speed": { "channel": 2 }, "errorLimit": { "record": 0, "percentage": 0.0 } },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "root",
+            "password": "${MYSQL_PASSWORD}",
+            "column": ["refund_id", "order_id", "item_id", "refund_time", "refund_status", "refund_amount", "update_time"],
+            "connection": [
+              {
+                "jdbcUrl": ["jdbc:mysql://master:3306/retail_exam_large?useSSL=false&characterEncoding=utf8"],
+                "table": ["refunds"]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://master:9000",
+            "fileType": "text",
+            "path": "/daas/ods/retail_exam/refunds/dt=2026-09-30",
+            "fileName": "refunds",
+            "fieldDelimiter": "\t",
+            "writeMode": "append",
+            "column": [
+              { "name": "refund_id",     "type": "BIGINT" },
+              { "name": "order_id",      "type": "BIGINT" },
+              { "name": "item_id",       "type": "BIGINT" },
+              { "name": "refund_time",   "type": "STRING" },
+              { "name": "refund_status", "type": "STRING" },
+              { "name": "refund_amount", "type": "STRING" },
+              { "name": "update_time",   "type": "STRING" }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

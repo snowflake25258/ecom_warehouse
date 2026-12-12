@@ -1,0 +1,43 @@
+{
+  "job": {
+    "setting": { "speed": { "channel": 2 }, "errorLimit": { "record": 0, "percentage": 0.0 } },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "root",
+            "password": "${MYSQL_PASSWORD}",
+            "column": ["order_id", "user_id", "order_time", "order_status", "order_amount", "province", "update_time"],
+            "connection": [
+              {
+                "jdbcUrl": ["jdbc:mysql://master:3306/retail_exam_large?useSSL=false&characterEncoding=utf8"],
+                "table": ["orders"]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://master:9000",
+            "fileType": "text",
+            "path": "/daas/ods/retail_exam/orders/dt=2026-09-30",
+            "fileName": "orders",
+            "fieldDelimiter": "\t",
+            "writeMode": "append",
+            "column": [
+              { "name": "order_id",     "type": "BIGINT" },
+              { "name": "user_id",      "type": "BIGINT" },
+              { "name": "order_time",   "type": "STRING" },
+              { "name": "order_status", "type": "STRING" },
+              { "name": "order_amount", "type": "STRING" },
+              { "name": "province",     "type": "STRING" },
+              { "name": "update_time",  "type": "STRING" }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

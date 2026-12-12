@@ -1,0 +1,44 @@
+{
+  "job": {
+    "setting": { "speed": { "channel": 2 }, "errorLimit": { "record": 0, "percentage": 0.0 } },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "root",
+            "password": "${MYSQL_PASSWORD}",
+            "column": ["item_id", "order_id", "product_id", "quantity", "unit_price", "discount_amount", "line_amount", "update_time"],
+            "connection": [
+              {
+                "jdbcUrl": ["jdbc:mysql://master:3306/retail_exam_large?useSSL=false&characterEncoding=utf8"],
+                "table": ["order_items"]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://master:9000",
+            "fileType": "text",
+            "path": "/daas/ods/retail_exam/order_items/dt=2026-09-30",
+            "fileName": "order_items",
+            "fieldDelimiter": "\t",
+            "writeMode": "append",
+            "column": [
+              { "name": "item_id",         "type": "BIGINT" },
+              { "name": "order_id",        "type": "BIGINT" },
+              { "name": "product_id",      "type": "BIGINT" },
+              { "name": "quantity",        "type": "STRING" },
+              { "name": "unit_price",      "type": "STRING" },
+              { "name": "discount_amount", "type": "STRING" },
+              { "name": "line_amount",     "type": "STRING" },
+              { "name": "update_time",     "type": "STRING" }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
